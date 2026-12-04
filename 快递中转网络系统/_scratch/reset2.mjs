@@ -1,0 +1,1 @@
+const wait=async()=>{for(let i=0;i<40;i++){try{const r=await fetch('http://127.0.0.1:4580/api/health');if(r.ok)return true;}catch{}await new Promise(r=>setTimeout(r,250));}return false;};await wait();const r=await fetch('http://127.0.0.1:4580/api/reset',{method:'POST'});const j=await r.json();console.log('ok',j.ok,'logs',j.data.meta.log.map(l=>l.type+':'+l.text).join(' | '));

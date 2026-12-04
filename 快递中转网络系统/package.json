@@ -1,0 +1,15 @@
+{
+  "name": "express-relay-network",
+  "version": "1.0.0",
+  "private": true,
+  "description": "数据结构课程设计 T05：快递中转网络与配送路线（零依赖 Node.js 全栈）",
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node tests/run-tests.mjs",
+    "bench": "node tests/run-benchmark.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

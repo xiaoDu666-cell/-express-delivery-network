@@ -1,0 +1,1 @@
+const j = await (await fetch('http://127.0.0.1:4580/api/overview')).json(); console.log(j.data.log.map(l=>l.type+':'+l.text+' @'+l.time).join('\n'));
