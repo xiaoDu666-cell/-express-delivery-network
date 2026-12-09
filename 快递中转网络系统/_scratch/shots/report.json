@@ -1,0 +1,83 @@
+{
+  "overview": {
+    "state": {
+      "kids": 1,
+      "skeletons": 0,
+      "title": "总览"
+    },
+    "height": 1756,
+    "errors": []
+  },
+  "map": {
+    "state": {
+      "kids": 1,
+      "skeletons": 0,
+      "title": "网络地图"
+    },
+    "height": 1020,
+    "errors": []
+  },
+  "route": {
+    "state": {
+      "kids": 1,
+      "skeletons": 0,
+      "title": "路径规划"
+    },
+    "height": 1440,
+    "errors": []
+  },
+  "parcels": {
+    "state": {
+      "kids": 1,
+      "skeletons": 0,
+      "title": "包裹中心"
+    },
+    "height": 1209,
+    "errors": []
+  },
+  "simulate": {
+    "state": {
+      "kids": 1,
+      "skeletons": 0,
+      "title": "队列模拟"
+    },
+    "height": 1452,
+    "errors": []
+  },
+  "analytics": {
+    "state": {
+      "kids": 1,
+      "skeletons": 0,
+      "title": "负载与异常"
+    },
+    "height": 1709,
+    "errors": []
+  },
+  "benchmark": {
+    "state": {
+      "kids": 1,
+      "skeletons": 0,
+      "title": "性能实验"
+    },
+    "height": 1020,
+    "errors": []
+  },
+  "tests": {
+    "state": {
+      "kids": 1,
+      "skeletons": 0,
+      "title": "测试用例"
+    },
+    "height": 1452,
+    "errors": []
+  },
+  "about": {
+    "state": {
+      "kids": 1,
+      "skeletons": 0,
+      "title": "设计说明"
+    },
+    "height": 2132,
+    "errors": []
+  }
+}

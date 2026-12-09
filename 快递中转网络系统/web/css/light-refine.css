@@ -1,0 +1,95 @@
+
+/* ==========================================================================
+   精修：排版、纸质纹理与细节
+   ========================================================================== */
+body::before {
+  background:
+    radial-gradient(rgba(26, 38, 32, 0.05) 0.55px, transparent 0.6px) 0 0 / 22px 22px,
+    radial-gradient(900px 520px at 6% -8%, rgba(15, 92, 77, 0.07), transparent 62%),
+    radial-gradient(760px 460px at 98% 2%, rgba(156, 122, 69, 0.08), transparent 58%),
+    radial-gradient(900px 600px at 76% 108%, rgba(15, 92, 77, 0.04), transparent 60%),
+    linear-gradient(180deg, #f7f4ec 0%, #f3efe5 58%, #f1ece0 100%);
+}
+
+.page-heading h1 { font-size: 25px; letter-spacing: 0.015em; }
+.page-heading p { color: #7f8a82; }
+
+.card { border-radius: 16px; }
+.card-head h3 {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.card-head .sub { font-size: 10.8px; }
+.section-label { color: #9a7a45; letter-spacing: 0.18em; }
+
+.hero {
+  background:
+    radial-gradient(680px 300px at 4% -10%, rgba(15, 92, 77, 0.08), transparent 62%),
+    radial-gradient(520px 260px at 86% 0%, rgba(156, 122, 69, 0.12), transparent 66%),
+    linear-gradient(112deg, #fffdf7 0%, #fbf5e8 56%, #f4ead6 100%);
+  border-color: #e3d8c4;
+  border-radius: 18px;
+  box-shadow: 0 1px 2px rgba(27, 39, 33, 0.04), 0 30px 60px -52px rgba(27, 39, 33, 0.5);
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(184, 148, 92, 0.65), transparent);
+  pointer-events: none;
+}
+.hero h2 { font-size: 32px; line-height: 1.28; }
+.hero p { max-width: 600px; }
+
+.stat-card {
+  border-radius: 16px;
+  background: linear-gradient(180deg, #fffefb 0%, #fdfaf3 100%);
+}
+.stat-value { font-size: 36px; }
+.stat-label { letter-spacing: 0.08em; color: #7a867e; }
+
+.table th { color: #8b958d; font-size: 9.8px; letter-spacing: 0.14em; font-weight: 600; }
+.table td { border-bottom-color: #f1ece1; }
+.table tbody tr:hover { background: #fbf7ee; }
+
+.btn.primary {
+  background: linear-gradient(165deg, #21392f, #14231d);
+  box-shadow: 0 12px 26px -18px rgba(20, 35, 29, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+.btn.primary:hover:not(:disabled) { background: linear-gradient(165deg, #2a463a, #1a2f26); }
+.nav-item { border-radius: 10px; }
+.nav-item.active { background: linear-gradient(150deg, #1c3029, #14231d); }
+
+.gnode text { font-family: var(--serif); font-size: 11.5px; font-weight: 600; letter-spacing: 0.02em; }
+.glabel { font-family: var(--mono); }
+
+.pill b { font-family: var(--serif); font-size: 13px; }
+.rank-scroll { max-height: 448px; }
+.grid-2-1.align-start { align-items: start; }
+
+.empty .ico { width: 36px; height: 36px; color: #b19b74; }
+.empty strong { font-family: var(--serif); font-size: 15px; font-weight: 600; }
+
+.route-note {
+  margin-top: 22px;
+  padding: 14px 16px 15px;
+  border-left: 2px solid #c8b287;
+  background: linear-gradient(90deg, #faf6ec, #fbf8f1);
+  border-radius: 0 10px 10px 0;
+}
+.route-note p { margin-top: 6px; font-size: 11.5px; line-height: 1.85; color: #5f6c65; }
+.route-note b { color: #0f5c4d; font-weight: 600; }
+
+.leg-bars { margin-top: 18px; }
+.leg-bar { display: flex; gap: 3px; height: 11px; margin-top: 9px; }
+.leg-bar span { display: block; border-radius: 3px; background: linear-gradient(90deg, #0f5c4d, #3c7d66); opacity: 0.88; }
+.leg-bar span:nth-child(even) { background: linear-gradient(90deg, #9c7a45, #c0a67a); }
+.leg-bar span:hover { opacity: 1; }
+.leg-bar-foot { display: flex; justify-content: space-between; margin-top: 7px; font-size: 10px; color: #8d968f; letter-spacing: 0.02em; }
+
+.hero-dot { font-style: normal; color: #b8945c; margin: 0 0.3em; font-size: 0.62em; vertical-align: 0.18em; opacity: 0.9; }

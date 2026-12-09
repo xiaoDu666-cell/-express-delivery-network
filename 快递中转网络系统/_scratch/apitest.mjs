@@ -1,0 +1,26 @@
+const base = 'http://127.0.0.1:4580/api';
+const get = async (p) => { const r = await fetch(base + p); return { status: r.status, body: await r.json() }; };
+const post = async (p, body) => { const r = await fetch(base + p, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body||{}) }); return { status: r.status, body: await r.json() }; };
+
+const health = await get('/health');
+console.log('health', health.status, health.body.ok);
+const ov = await get('/overview');
+console.log('overview', ov.status, JSON.stringify(ov.body.data.stats), JSON.stringify(ov.body.data.parcels));
+const route = await get('/route?from=1&to=16');
+console.log('route', route.status, route.body.data.route.distance, route.body.data.route.path.map(p=>p.name).join('>'));
+const tests = await post('/tests/run');
+console.log('tests', tests.status, tests.body.data.passed + '/' + tests.body.data.total, JSON.stringify(tests.body.data.cases.filter(c=>!c.pass)));
+const bm = await post('/benchmark', { sizes: [{vertices:100, edges:300},{vertices:500,edges:1500}] });
+console.log('benchmark', bm.status, JSON.stringify(bm.body.data.rows));
+const add = await post('/stations', { id: 500, name: '测试站', level: 3 });
+console.log('add station', add.status, add.body.data.name);
+const dup = await post('/stations', { id: 500, name: '测试站2' });
+console.log('dup', dup.status, dup.body.error.code);
+const del = await fetch(base + '/stations/500', { method:'DELETE' });
+console.log('delete', del.status, (await del.json()).ok);
+const mst = await get('/mst');
+console.log('mst', mst.status, mst.body.data.edges.length, mst.body.data.total);
+const ab = await get('/abnormal');
+console.log('abnormal', ab.status, ab.body.data.length);
+const graph = await get('/graph');
+console.log('graph', graph.status, graph.body.data.nodes.length, graph.body.data.links.length);
