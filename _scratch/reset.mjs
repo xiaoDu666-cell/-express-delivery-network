@@ -1,0 +1,1 @@
+const r = await fetch('http://127.0.0.1:4580/api/reset',{method:'POST'}); console.log((await r.json()).ok);

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>快递中转网络 · 调度中心</title>
+  <meta name="description" content="基于带权无向图、Dijkstra、BFS 与队列模拟的快递中转网络可视化系统" />
+  <meta name="theme-color" content="#f4f1e8" />
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f7f3e8'/%3E%3Cpath d='M8 20l8-9 8 9' stroke='%230f5c4d' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='8' cy='20' r='2.6' fill='%239c7a45'/%3E%3Ccircle cx='24' cy='20' r='2.6' fill='%230f5c4d'/%3E%3C/svg%3E" />
+
+  <!-- 原有样式表 -->
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/views.css" />
+  <link rel="stylesheet" href="/css/pages.css" />
+  <link rel="stylesheet" href="/css/light.css" />
+  <link rel="stylesheet" href="/css/light-refine.css" />
+
+  <!-- 新增：引入 Leaflet 的 CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+  <style>
+    /* 新增：针对 Leaflet 真实地图的样式覆盖，使其融入页面主题 */
+    #leaflet-map-wrapper {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: none;
+      /* 默认隐藏 */
+      z-index: 1;
+    }
+
+    #leaflet-map {
+      width: 100%;
+      height: 100%;
+      background-color: #f4f1e8;
+      /* 象牙纸底 */
+    }
+
+    /* 覆盖 Leaflet 默认的白色背景和字体，匹配你们的页面 */
+    .leaflet-container {
+      font-family: inherit;
+      background: transparent;
+    }
+
+    /* 自定义地图弹出框样式 */
+    .leaflet-popup-content-wrapper {
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="ambient" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="grid-plane"></div>
+  </div>
+
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M6 21.5 16 9l10 12.5" stroke="url(#brandGrad)" stroke-width="2.4" stroke-linecap="round"
+              stroke-linejoin="round" />
+            <circle cx="6" cy="21.5" r="2.7" fill="#d9c49a" />
+            <circle cx="26" cy="21.5" r="2.7" fill="#8fbfaa" />
+            <circle cx="16" cy="9" r="2.2" fill="#f4ebdd" />
+            <defs>
+              <linearGradient id="brandGrad" x1="6" y1="9" x2="26" y2="21.5" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#e3d3b0" />
+                <stop offset="1" stop-color="#8fbfaa" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <strong>中转网络</strong>
+          <span>EXPRESS RELAY · T05</span>
+        </div>
+      </div>
+
+      <nav class="nav" id="nav" aria-label="主导航">
+        <p class="nav-label">调度</p>
+        <a class="nav-item" href="#/overview" data-page="overview"><i class="ico"
+            data-icon="grid"></i><span>总览</span></a>
+        <a class="nav-item" href="#/map" data-page="map"><i class="ico" data-icon="network"></i><span>网络地图</span></a>
+        <a class="nav-item" href="#/route" data-page="route"><i class="ico" data-icon="route"></i><span>路径规划</span></a>
+        <a class="nav-item" href="#/parcels" data-page="parcels"><i class="ico"
+            data-icon="package"></i><span>包裹中心</span></a>
+        <p class="nav-label">运营</p>
+        <a class="nav-item" href="#/simulate" data-page="simulate"><i class="ico"
+            data-icon="play"></i><span>队列模拟</span></a>
+        <a class="nav-item" href="#/analytics" data-page="analytics"><i class="ico"
+            data-icon="chart"></i><span>负载与异常</span></a>
+        <p class="nav-label">实验</p>
+        <a class="nav-item" href="#/benchmark" data-page="benchmark"><i class="ico"
+            data-icon="cpu"></i><span>性能实验</span></a>
+        <a class="nav-item" href="#/tests" data-page="tests"><i class="ico" data-icon="check"></i><span>测试用例</span></a>
+        <a class="nav-item" href="#/about" data-page="about"><i class="ico" data-icon="book"></i><span>设计说明</span></a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="live-card">
+          <span class="live-dot"></span>
+          <div>
+            <strong>网络在线</strong>
+            <span id="foot-status">24 站点 · 36 线路</span>
+          </div>
+        </div>
+        <div class="foot-meta">
+          <span>Dijkstra · BFS · Prim</span>
+          <span id="foot-version">v1.0</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menu-btn" title="切换导航" aria-label="切换导航">
+          <i class="ico" data-icon="menu"></i>
+        </button>
+        <div class="page-heading">
+          <h1 id="page-title">总览</h1>
+          <p id="page-subtitle">全国快递中转网络运行态势</p>
+        </div>
+        <div class="topbar-actions">
+          <div class="pill" id="tick-pill" title="模拟轮次">
+            <i class="ico" data-icon="clock"></i><span>第 <b id="tick-value">0</b> 轮</span>
+          </div>
+          <button class="btn ghost" id="btn-export" title="导出网络快照" aria-label="导出网络快照"><i class="ico"
+              data-icon="download"></i><span>导出</span></button>
+          <button class="btn ghost danger-text" id="btn-reset" title="恢复演示数据" aria-label="恢复演示数据"><i class="ico"
+              data-icon="refresh"></i><span>复原</span></button>
+        </div>
+      </header>
+
+      <section id="view" class="view" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <div id="toast-root" class="toast-root" aria-live="assertive"></div>
+  <div id="modal-root"></div>
+
+  <!-- 新增：引入 Leaflet 的 JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+
+</html>

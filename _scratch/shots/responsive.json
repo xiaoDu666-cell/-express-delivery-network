@@ -1,0 +1,74 @@
+{
+  "1280-overview": {
+    "h": 1736,
+    "scrollWidth": 1280,
+    "overflow": false,
+    "errors": []
+  },
+  "1280-map": {
+    "h": 920,
+    "scrollWidth": 1280,
+    "overflow": false,
+    "errors": []
+  },
+  "1280-parcels": {
+    "h": 1190,
+    "scrollWidth": 1280,
+    "overflow": false,
+    "errors": []
+  },
+  "1280-simulate": {
+    "h": 1775,
+    "scrollWidth": 1280,
+    "overflow": false,
+    "errors": []
+  },
+  "1280-analytics": {
+    "h": 1673,
+    "scrollWidth": 1280,
+    "overflow": false,
+    "errors": []
+  },
+  "1280-about": {
+    "h": 2160,
+    "scrollWidth": 1280,
+    "overflow": false,
+    "errors": []
+  },
+  "820-overview": {
+    "h": 2383,
+    "scrollWidth": 820,
+    "overflow": false,
+    "errors": []
+  },
+  "820-map": {
+    "h": 1261,
+    "scrollWidth": 820,
+    "overflow": false,
+    "errors": []
+  },
+  "820-parcels": {
+    "h": 1159,
+    "scrollWidth": 820,
+    "overflow": false,
+    "errors": []
+  },
+  "820-simulate": {
+    "h": 1991,
+    "scrollWidth": 820,
+    "overflow": false,
+    "errors": []
+  },
+  "820-analytics": {
+    "h": 1908,
+    "scrollWidth": 820,
+    "overflow": false,
+    "errors": []
+  },
+  "820-about": {
+    "h": 3108,
+    "scrollWidth": 820,
+    "overflow": false,
+    "errors": []
+  }
+}
